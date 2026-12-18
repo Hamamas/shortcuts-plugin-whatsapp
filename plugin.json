@@ -1,0 +1,1751 @@
+{
+ "name": "WhatsApp",
+ "about": "Baileys: your WhatsApp in the background. Messages, photos, groups, channels, calls and more",
+ "icon": "chat",
+ "color": 3,
+ "packages": "@whiskeysockets/baileys@7.2.3",
+ "main": "index.js",
+ "page": "page.html",
+ "groups": [
+  "",
+  "Message Received",
+  "Message Sent",
+  "Message Edited",
+  "Message Deleted",
+  "Message Delivered",
+  "Message Read",
+  "Reaction Added",
+  "Reaction Removed",
+  "Poll Vote",
+  "Event Answer",
+  "Button Tapped",
+  "Typing Started",
+  "Recording Started"
+ ],
+ "actions": {
+  "Messages": {
+   "Send Message": {
+    "in": {
+     "To": "Text",
+     "Text": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "To: a number with its country code, {Chat ID}, or a group's name."
+   },
+   "Reply to Message": {
+    "in": {
+     "Message ID": "Text",
+     "Text": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "Message ID: {Message ID} of a trigger, or {Sent ID}. It works for the last 1000 messages."
+   },
+   "Send with Mentions": {
+    "in": {
+     "To": "Text",
+     "Text": "Text",
+     "People": "List",
+     "Mention Everyone": "Yes or No"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "Write @ and the number in the text too, e.g. @212612345678."
+   },
+   "Send Disappearing Message": {
+    "in": {
+     "To": "Text",
+     "Text": "Text",
+     "For": "24 hours|7 days|90 days"
+    },
+    "out": {
+     "Sent ID": "Text"
+    }
+   },
+   "Edit Message": {
+    "in": {
+     "Message ID": "Text",
+     "Text": "Text"
+    },
+    "note": "Only your own messages, for about 15 minutes."
+   },
+   "Delete for Everyone": {
+    "in": {
+     "Message ID": "Text"
+    },
+    "note": "Your own messages, or anyone's in a group where you're an admin."
+   },
+   "Delete for Me": {
+    "in": {
+     "Message ID": "Text"
+    }
+   },
+   "Forward Message": {
+    "in": {
+     "Message ID": "Text",
+     "To": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    }
+   },
+   "React to Message": {
+    "in": {
+     "Message ID": "Text",
+     "Emoji": "Text"
+    }
+   },
+   "Remove Reaction": {
+    "in": {
+     "Message ID": "Text"
+    }
+   },
+   "Star Message": {
+    "in": {
+     "Message ID": "Text"
+    }
+   },
+   "Unstar Message": {
+    "in": {
+     "Message ID": "Text"
+    }
+   },
+   "Pin Message": {
+    "in": {
+     "Message ID": "Text",
+     "For": "24 hours|7 days|30 days"
+    }
+   },
+   "Unpin Message": {
+    "in": {
+     "Message ID": "Text"
+    }
+   },
+   "Mark Message as Read": {
+    "in": {
+     "Message ID": "Text"
+    },
+    "note": "The other person sees the blue ticks."
+   },
+   "Get Message": {
+    "in": {
+     "Message ID": "Text"
+    },
+    "out": {
+     "Message Text": "Text",
+     "Message Kind": "Text",
+     "Message From": "Text",
+     "Message Chat": "Text",
+     "Sent by Me": "Yes or No"
+    }
+   },
+   "Get Chat Messages": {
+    "in": {
+     "Chat": "Text",
+     "How Many": "Number"
+    },
+    "out": {
+     "Chat Messages": "List",
+     "Message IDs": "List"
+    },
+    "note": "From the last 1000 messages the plugin has seen."
+   },
+   "Get Older Messages": {
+    "in": {
+     "Chat": "Text",
+     "How Many": "Number"
+    },
+    "note": "Asks your phone for up to 50 older ones. They arrive a little later: History Received starts then, and Get Chat Messages has them."
+   }
+  },
+  "Photos & Files": {
+   "Send Photo": {
+    "in": {
+     "To": "Text",
+     "Photo": "File",
+     "Caption": "Text",
+     "View Once": "Yes or No"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "A file from another step, e.g. {Photo}, or a web link. Caption can stay empty."
+   },
+   "Send Video": {
+    "in": {
+     "To": "Text",
+     "Video": "File",
+     "Caption": "Text",
+     "View Once": "Yes or No"
+    },
+    "out": {
+     "Sent ID": "Text"
+    }
+   },
+   "Send Video Note": {
+    "in": {
+     "To": "Text",
+     "Video": "File"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "The round video."
+   },
+   "Send GIF": {
+    "in": {
+     "To": "Text",
+     "Video": "File",
+     "Caption": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "WhatsApp's GIFs are short MP4 videos: a .gif file doesn't work."
+   },
+   "Send Voice Message": {
+    "in": {
+     "To": "Text",
+     "Recording": "File"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "Best as .ogg (Opus). Other recordings may not play on an iPhone."
+   },
+   "Send Audio": {
+    "in": {
+     "To": "Text",
+     "Audio": "File"
+    },
+    "out": {
+     "Sent ID": "Text"
+    }
+   },
+   "Send File": {
+    "in": {
+     "To": "Text",
+     "File": "File",
+     "Caption": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    }
+   },
+   "Send Sticker": {
+    "in": {
+     "To": "Text",
+     "Sticker": "File"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "A .webp picture."
+   },
+   "Send Album": {
+    "in": {
+     "To": "Text",
+     "Photos": "Files",
+     "Caption": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "2 to 10 photos or videos."
+   },
+   "Download Media": {
+    "in": {
+     "Message ID": "Text"
+    },
+    "out": {
+     "Downloaded File": "File",
+     "Media Name": "Text"
+    },
+    "note": "The photo, video, voice message or file of a message."
+   }
+  },
+  "Polls, Places & Buttons": {
+   "Send Poll": {
+    "in": {
+     "To": "Text",
+     "Question": "Text",
+     "Answers": "List",
+     "Several Answers": "Yes or No"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "2 to 12 answers, one per line."
+   },
+   "Get Poll Results": {
+    "in": {
+     "Message ID": "Text"
+    },
+    "out": {
+     "Poll Results": "List",
+     "Top Answer": "Text",
+     "Vote Count": "Number"
+    },
+    "note": "Votes that came while the plugin was on."
+   },
+   "Send Event": {
+    "in": {
+     "To": "Text",
+     "Name": "Text",
+     "Description": "Text",
+     "Starts": "Text",
+     "Ends": "Text",
+     "Place": "Text",
+     "Call Link": "None|Voice|Video"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "Starts and Ends like 2027-01-31 18:30. Ends, Description and Place can stay empty."
+   },
+   "Send Location": {
+    "in": {
+     "To": "Text",
+     "Latitude": "Number",
+     "Longitude": "Number",
+     "Name": "Text",
+     "Address": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    }
+   },
+   "Send Contact": {
+    "in": {
+     "To": "Text",
+     "Name": "Text",
+     "Number": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    }
+   },
+   "Send Buttons": {
+    "in": {
+     "To": "Text",
+     "Text": "Text",
+     "Footer": "Text",
+     "Buttons": "List"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "Up to 10, one per line. WhatsApp made buttons for businesses: some phones don't show them, so test first. A tap starts Button Tapped."
+   },
+   "Send Link Button": {
+    "in": {
+     "To": "Text",
+     "Text": "Text",
+     "Button": "Text",
+     "Link": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "Some phones don't show buttons: test first."
+   },
+   "Send Call Button": {
+    "in": {
+     "To": "Text",
+     "Text": "Text",
+     "Button": "Text",
+     "Number": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "Some phones don't show buttons: test first."
+   },
+   "Send Copy Button": {
+    "in": {
+     "To": "Text",
+     "Text": "Text",
+     "Button": "Text",
+     "Code": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "Some phones don't show buttons: test first."
+   },
+   "Send List": {
+    "in": {
+     "To": "Text",
+     "Title": "Text",
+     "Text": "Text",
+     "Button": "Text",
+     "Choices": "List"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "One choice per line, e.g. Tea - with mint. Some phones don't show lists: test first."
+   },
+   "Send Carousel": {
+    "in": {
+     "To": "Text",
+     "Text": "Text",
+     "Photos": "Files",
+     "Titles": "List",
+     "Button": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "A row of cards, one title for each photo. iPhones may show only the pictures."
+   },
+   "Tap a Button": {
+    "in": {
+     "Message ID": "Text",
+     "Button ID": "Text",
+     "Button Text": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "Answers a message that has buttons or a list, like a shop's bot."
+   },
+   "Ask for Phone Number": {
+    "in": {
+     "To": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    }
+   },
+   "Share My Number": {
+    "in": {
+     "To": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    }
+   }
+  },
+  "Status": {
+   "Post Text Status": {
+    "in": {
+     "Text": "Text",
+     "Color": "Text",
+     "Who Sees It": "List"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "Who Sees It: numbers, one per line; WhatsApp needs them. Color like #1D6EF5, or empty."
+   },
+   "Post Photo Status": {
+    "in": {
+     "Photo": "File",
+     "Caption": "Text",
+     "Who Sees It": "List"
+    },
+    "out": {
+     "Sent ID": "Text"
+    }
+   },
+   "Post Video Status": {
+    "in": {
+     "Video": "File",
+     "Caption": "Text",
+     "Who Sees It": "List"
+    },
+    "out": {
+     "Sent ID": "Text"
+    }
+   },
+   "Post Voice Status": {
+    "in": {
+     "Recording": "File",
+     "Who Sees It": "List"
+    },
+    "out": {
+     "Sent ID": "Text"
+    }
+   },
+   "Post Group Status": {
+    "in": {
+     "Group": "Text",
+     "Text": "Text",
+     "Color": "Text"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "A status only this group sees. New in WhatsApp: it may not show on every phone."
+   }
+  },
+  "Chats": {
+   "Archive Chat": {
+    "in": {
+     "Chat": "Text"
+    },
+    "note": "Works once the plugin has seen a message of that chat."
+   },
+   "Unarchive Chat": {
+    "in": {
+     "Chat": "Text"
+    },
+    "note": "Works once the plugin has seen a message of that chat."
+   },
+   "Pin Chat": {
+    "in": {
+     "Chat": "Text"
+    }
+   },
+   "Unpin Chat": {
+    "in": {
+     "Chat": "Text"
+    }
+   },
+   "Mute Chat": {
+    "in": {
+     "Chat": "Text",
+     "For": "8 hours|1 week|Always"
+    }
+   },
+   "Unmute Chat": {
+    "in": {
+     "Chat": "Text"
+    }
+   },
+   "Mark Chat as Read": {
+    "in": {
+     "Chat": "Text"
+    },
+    "note": "Works once the plugin has seen a message of that chat."
+   },
+   "Mark Chat as Unread": {
+    "in": {
+     "Chat": "Text"
+    },
+    "note": "Works once the plugin has seen a message of that chat."
+   },
+   "Clear Chat": {
+    "in": {
+     "Chat": "Text"
+    },
+    "note": "Deletes its messages from your WhatsApp. This can't be undone."
+   },
+   "Delete Chat": {
+    "in": {
+     "Chat": "Text"
+    },
+    "note": "Removes the chat from your WhatsApp. This can't be undone."
+   },
+   "Set Disappearing Messages": {
+    "in": {
+     "Chat": "Text",
+     "After": "Off|24 hours|7 days|90 days"
+    }
+   },
+   "Set Advanced Chat Privacy": {
+    "in": {
+     "Chat": "Text",
+     "On": "Yes or No"
+    },
+    "note": "On: others can't export the chat or save its media by themselves."
+   },
+   "Show Typing": {
+    "in": {
+     "Chat": "Text",
+     "Seconds": "Number"
+    },
+    "note": "Shows “typing…” and waits, up to 25 seconds. Put it before a message to look natural."
+   },
+   "Show Recording": {
+    "in": {
+     "Chat": "Text",
+     "Seconds": "Number"
+    },
+    "note": "Shows “recording audio…” and waits, up to 25 seconds."
+   }
+  },
+  "People": {
+   "Check Number": {
+    "in": {
+     "Number": "Text"
+    },
+    "out": {
+     "On WhatsApp": "Yes or No",
+     "Person ID": "Text"
+    }
+   },
+   "Get Phone Number": {
+    "in": {
+     "Person": "Text"
+    },
+    "out": {
+     "Phone Number": "Text"
+    },
+    "note": "For a hidden ID like 123@lid. Empty when WhatsApp doesn't tell."
+   },
+   "Get Profile Photo": {
+    "in": {
+     "Person": "Text"
+    },
+    "out": {
+     "Profile Photo": "File"
+    },
+    "note": "A person or a group. Empty when you can't see it."
+   },
+   "Get About": {
+    "in": {
+     "Person": "Text"
+    },
+    "out": {
+     "About": "Text"
+    }
+   },
+   "Get Business Profile": {
+    "in": {
+     "Person": "Text"
+    },
+    "out": {
+     "Business Description": "Text",
+     "Business Category": "Text",
+     "Business Email": "Text",
+     "Business Address": "Text",
+     "Business Websites": "List"
+    }
+   },
+   "Watch Person": {
+    "in": {
+     "Person": "Text"
+    },
+    "note": "Starts Came Online, Went Offline and Typing Started for them, until Stop Watching Person. WhatsApp only tells while you're shown online yourself: see Show Me Online."
+   },
+   "Stop Watching Person": {
+    "in": {
+     "Person": "Text"
+    }
+   },
+   "Block Person": {
+    "in": {
+     "Person": "Text"
+    }
+   },
+   "Unblock Person": {
+    "in": {
+     "Person": "Text"
+    }
+   },
+   "Get Blocked People": {
+    "out": {
+     "Blocked People": "List"
+    }
+   },
+   "Save Contact": {
+    "in": {
+     "Number": "Text",
+     "Name": "Text"
+    },
+    "note": "Saves it in WhatsApp, not in the phone's own contacts."
+   },
+   "Remove Contact": {
+    "in": {
+     "Number": "Text"
+    }
+   },
+   "Get AI Bots": {
+    "out": {
+     "Bot IDs": "List"
+    }
+   }
+  },
+  "My Profile & Privacy": {
+   "Set My Name": {
+    "in": {
+     "Name": "Text"
+    }
+   },
+   "Set My About": {
+    "in": {
+     "Text": "Text"
+    }
+   },
+   "Set My Photo": {
+    "in": {
+     "Photo": "File"
+    },
+    "note": "Needs the package jimp: add it under npm packages."
+   },
+   "Remove My Photo": {},
+   "Show Me Online": {
+    "note": "While you're online, WhatsApp on your phone shows no notifications."
+   },
+   "Show Me Offline": {},
+   "Get Privacy Settings": {
+    "out": {
+     "Last Seen Privacy": "Text",
+     "Online Privacy": "Text",
+     "Photo Privacy": "Text",
+     "About Privacy": "Text",
+     "Read Receipts": "Text",
+     "Groups Privacy": "Text",
+     "Calls Privacy": "Text",
+     "Messages Privacy": "Text"
+    }
+   },
+   "Set Last Seen Privacy": {
+    "in": {
+     "Who": "Everyone|My contacts|My contacts except some|Nobody"
+    },
+    "note": "Choose the “except” people in WhatsApp."
+   },
+   "Set Online Privacy": {
+    "in": {
+     "Who": "Everyone|Same as last seen"
+    }
+   },
+   "Set Photo Privacy": {
+    "in": {
+     "Who": "Everyone|My contacts|My contacts except some|Nobody"
+    }
+   },
+   "Set About Privacy": {
+    "in": {
+     "Who": "Everyone|My contacts|My contacts except some|Nobody"
+    }
+   },
+   "Set Read Receipts": {
+    "in": {
+     "On": "Yes or No"
+    }
+   },
+   "Set Groups Privacy": {
+    "in": {
+     "Who": "Everyone|My contacts|My contacts except some"
+    },
+    "note": "Who can add you to groups."
+   },
+   "Set Calls Privacy": {
+    "in": {
+     "Who": "Everyone|Known people"
+    }
+   },
+   "Set Messages Privacy": {
+    "in": {
+     "Who": "Everyone|My contacts"
+    },
+    "note": "Who can send you messages. WhatsApp doesn't have it for everyone."
+   },
+   "Set Link Previews": {
+    "in": {
+     "On": "Yes or No"
+    }
+   },
+   "Set New Chats Disappearing": {
+    "in": {
+     "After": "Off|24 hours|7 days|90 days"
+    }
+   }
+  },
+  "Groups": {
+   "Create Group": {
+    "in": {
+     "Name": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Group ID": "Text"
+    },
+    "note": "Up to 20 people at once. Adding people who didn't ask can get your number blocked."
+   },
+   "Get My Groups": {
+    "out": {
+     "Groups": "List",
+     "Group IDs": "List"
+    }
+   },
+   "Get Group Info": {
+    "in": {
+     "Group": "Text"
+    },
+    "out": {
+     "Group ID": "Text",
+     "Group Name": "Text",
+     "Group Description": "Text",
+     "Group Owner": "Text",
+     "Member Count": "Number",
+     "Members": "List",
+     "Admins": "List"
+    },
+    "note": "Group: its name, or {Chat ID}."
+   },
+   "Leave Group": {
+    "in": {
+     "Group": "Text"
+    }
+   },
+   "Rename Group": {
+    "in": {
+     "Group": "Text",
+     "Name": "Text"
+    }
+   },
+   "Set Group Description": {
+    "in": {
+     "Group": "Text",
+     "Text": "Text"
+    }
+   },
+   "Set Group Photo": {
+    "in": {
+     "Group": "Text",
+     "Photo": "File"
+    },
+    "note": "Needs the package jimp: add it under npm packages."
+   },
+   "Remove Group Photo": {
+    "in": {
+     "Group": "Text"
+    }
+   },
+   "Add Group Members": {
+    "in": {
+     "Group": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Done For": "List",
+     "Not Done For": "List"
+    },
+    "note": "Up to 20 people at once."
+   },
+   "Remove Group Members": {
+    "in": {
+     "Group": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Done For": "List",
+     "Not Done For": "List"
+    }
+   },
+   "Make Group Admins": {
+    "in": {
+     "Group": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Done For": "List",
+     "Not Done For": "List"
+    }
+   },
+   "Remove Group Admins": {
+    "in": {
+     "Group": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Done For": "List",
+     "Not Done For": "List"
+    }
+   },
+   "Set Who Can Write": {
+    "in": {
+     "Group": "Text",
+     "Who": "Everyone|Admins"
+    }
+   },
+   "Set Who Can Edit Group": {
+    "in": {
+     "Group": "Text",
+     "Who": "Everyone|Admins"
+    }
+   },
+   "Set Who Can Add Members": {
+    "in": {
+     "Group": "Text",
+     "Who": "Everyone|Admins"
+    }
+   },
+   "Set Who Can Share History": {
+    "in": {
+     "Group": "Text",
+     "Who": "Everyone|Admins"
+    }
+   },
+   "Set Join Approval": {
+    "in": {
+     "Group": "Text",
+     "On": "Yes or No"
+    }
+   },
+   "Get Join Requests": {
+    "in": {
+     "Group": "Text"
+    },
+    "out": {
+     "Join Requests": "List"
+    }
+   },
+   "Approve Join Requests": {
+    "in": {
+     "Group": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Done For": "List",
+     "Not Done For": "List"
+    }
+   },
+   "Reject Join Requests": {
+    "in": {
+     "Group": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Done For": "List",
+     "Not Done For": "List"
+    }
+   },
+   "Get Group Link": {
+    "in": {
+     "Group": "Text"
+    },
+    "out": {
+     "Group Link": "Text"
+    }
+   },
+   "Reset Group Link": {
+    "in": {
+     "Group": "Text"
+    },
+    "out": {
+     "Group Link": "Text"
+    }
+   },
+   "Get Group Link Info": {
+    "in": {
+     "Link": "Text"
+    },
+    "out": {
+     "Group ID": "Text",
+     "Group Name": "Text",
+     "Group Description": "Text",
+     "Member Count": "Number"
+    }
+   },
+   "Join Group": {
+    "in": {
+     "Link": "Text"
+    },
+    "out": {
+     "Group ID": "Text"
+    }
+   },
+   "Accept Group Invite": {
+    "in": {
+     "Message ID": "Text"
+    },
+    "out": {
+     "Group ID": "Text"
+    },
+    "note": "For an invitation somebody sent you as a message."
+   },
+   "Cancel Group Invite": {
+    "in": {
+     "Group": "Text",
+     "Person": "Text"
+    }
+   },
+   "Set My Group Tag": {
+    "in": {
+     "Group": "Text",
+     "Tag": "Text"
+    },
+    "note": "The short text beside your name in this group, up to 30 letters."
+   },
+   "Share Group History": {
+    "in": {
+     "Group": "Text",
+     "People": "List",
+     "How Many": "Number"
+    },
+    "note": "Gives new members the last messages the plugin has seen, up to 100."
+   }
+  },
+  "Communities": {
+   "Create Community": {
+    "in": {
+     "Name": "Text",
+     "Description": "Text"
+    },
+    "out": {
+     "Community ID": "Text"
+    }
+   },
+   "Get My Communities": {
+    "out": {
+     "Communities": "List",
+     "Community IDs": "List"
+    }
+   },
+   "Get Community Info": {
+    "in": {
+     "Community": "Text"
+    },
+    "out": {
+     "Community Name": "Text",
+     "Community Description": "Text",
+     "Member Count": "Number"
+    }
+   },
+   "Get Community Groups": {
+    "in": {
+     "Community": "Text"
+    },
+    "out": {
+     "Groups": "List",
+     "Group IDs": "List"
+    }
+   },
+   "Create Community Group": {
+    "in": {
+     "Community": "Text",
+     "Name": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Group ID": "Text"
+    }
+   },
+   "Link Group to Community": {
+    "in": {
+     "Group": "Text",
+     "Community": "Text"
+    }
+   },
+   "Unlink Group from Community": {
+    "in": {
+     "Group": "Text",
+     "Community": "Text"
+    }
+   },
+   "Leave Community": {
+    "in": {
+     "Community": "Text"
+    }
+   },
+   "Rename Community": {
+    "in": {
+     "Community": "Text",
+     "Name": "Text"
+    }
+   },
+   "Set Community Description": {
+    "in": {
+     "Community": "Text",
+     "Text": "Text"
+    }
+   },
+   "Add Community Members": {
+    "in": {
+     "Community": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Done For": "List",
+     "Not Done For": "List"
+    },
+    "note": "Up to 20 people at once."
+   },
+   "Remove Community Members": {
+    "in": {
+     "Community": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Done For": "List",
+     "Not Done For": "List"
+    }
+   },
+   "Make Community Admins": {
+    "in": {
+     "Community": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Done For": "List",
+     "Not Done For": "List"
+    }
+   },
+   "Remove Community Admins": {
+    "in": {
+     "Community": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Done For": "List",
+     "Not Done For": "List"
+    }
+   },
+   "Get Community Requests": {
+    "in": {
+     "Community": "Text"
+    },
+    "out": {
+     "Join Requests": "List"
+    }
+   },
+   "Approve Community Requests": {
+    "in": {
+     "Community": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Done For": "List",
+     "Not Done For": "List"
+    }
+   },
+   "Reject Community Requests": {
+    "in": {
+     "Community": "Text",
+     "People": "List"
+    },
+    "out": {
+     "Done For": "List",
+     "Not Done For": "List"
+    }
+   },
+   "Set Community Join Approval": {
+    "in": {
+     "Community": "Text",
+     "On": "Yes or No"
+    }
+   },
+   "Set Who Can Add to Community": {
+    "in": {
+     "Community": "Text",
+     "Who": "Everyone|Admins"
+    }
+   },
+   "Get Community Link": {
+    "in": {
+     "Community": "Text"
+    },
+    "out": {
+     "Community Link": "Text"
+    }
+   },
+   "Reset Community Link": {
+    "in": {
+     "Community": "Text"
+    },
+    "out": {
+     "Community Link": "Text"
+    }
+   },
+   "Get Community Link Info": {
+    "in": {
+     "Link": "Text"
+    },
+    "out": {
+     "Community ID": "Text",
+     "Community Name": "Text",
+     "Community Description": "Text",
+     "Member Count": "Number"
+    }
+   },
+   "Join Community": {
+    "in": {
+     "Link": "Text"
+    },
+    "out": {
+     "Community ID": "Text"
+    }
+   }
+  },
+  "Channels": {
+   "Create Channel": {
+    "in": {
+     "Name": "Text",
+     "Description": "Text"
+    },
+    "out": {
+     "Channel ID": "Text"
+    }
+   },
+   "Get Channel Info": {
+    "in": {
+     "Channel": "Text"
+    },
+    "out": {
+     "Channel ID": "Text",
+     "Channel Name": "Text",
+     "Channel Description": "Text",
+     "Follower Count": "Number",
+     "Channel Link": "Text"
+    },
+    "note": "Channel: its link, or its ID like 123@newsletter. To post in your own channel, use Send Message or Send Photo with To: its ID."
+   },
+   "Get Channel Posts": {
+    "in": {
+     "Channel": "Text",
+     "How Many": "Number"
+    },
+    "out": {
+     "Channel Posts": "List",
+     "Post IDs": "List"
+    }
+   },
+   "React to Channel Post": {
+    "in": {
+     "Channel": "Text",
+     "Post ID": "Text",
+     "Emoji": "Text"
+    },
+    "note": "Empty Emoji: takes your reaction back."
+   },
+   "Follow Channel": {
+    "in": {
+     "Channel": "Text"
+    }
+   },
+   "Unfollow Channel": {
+    "in": {
+     "Channel": "Text"
+    }
+   },
+   "Mute Channel": {
+    "in": {
+     "Channel": "Text"
+    }
+   },
+   "Unmute Channel": {
+    "in": {
+     "Channel": "Text"
+    }
+   },
+   "Watch Channel": {
+    "in": {
+     "Channel": "Text"
+    },
+    "note": "Starts Channel Reaction and Channel Views live, until the plugin restarts."
+   },
+   "Rename Channel": {
+    "in": {
+     "Channel": "Text",
+     "Name": "Text"
+    }
+   },
+   "Set Channel Description": {
+    "in": {
+     "Channel": "Text",
+     "Text": "Text"
+    }
+   },
+   "Set Channel Photo": {
+    "in": {
+     "Channel": "Text",
+     "Photo": "File"
+    },
+    "note": "Needs the package jimp: add it under npm packages."
+   },
+   "Remove Channel Photo": {
+    "in": {
+     "Channel": "Text"
+    }
+   },
+   "Get Channel Admin Count": {
+    "in": {
+     "Channel": "Text"
+    },
+    "out": {
+     "Admin Count": "Number"
+    }
+   },
+   "Change Channel Owner": {
+    "in": {
+     "Channel": "Text",
+     "Person": "Text"
+    },
+    "note": "Gives your channel to someone else."
+   },
+   "Remove Channel Admin": {
+    "in": {
+     "Channel": "Text",
+     "Person": "Text"
+    }
+   },
+   "Delete Channel": {
+    "in": {
+     "Channel": "Text"
+    },
+    "note": "This can't be undone."
+   }
+  },
+  "Calls": {
+   "Reject Call": {
+    "in": {
+     "Call ID": "Text",
+     "Person": "Text"
+    },
+    "note": "With Call Received: {Call ID} and {Chat ID}."
+   },
+   "Create Call Link": {
+    "in": {
+     "Kind": "Voice|Video"
+    },
+    "out": {
+     "Call Link": "Text"
+    }
+   }
+  },
+  "Business": {
+   "Get Products": {
+    "in": {
+     "Person": "Text",
+     "How Many": "Number"
+    },
+    "out": {
+     "Products": "List",
+     "Product IDs": "List"
+    },
+    "note": "A business's catalog. Empty Person: your own."
+   },
+   "Get Collections": {
+    "in": {
+     "Person": "Text"
+    },
+    "out": {
+     "Collections": "List"
+    }
+   },
+   "Create Product": {
+    "in": {
+     "Name": "Text",
+     "Description": "Text",
+     "Price": "Number",
+     "Currency": "Text",
+     "Photos": "Files",
+     "Link": "Text",
+     "Product Code": "Text"
+    },
+    "out": {
+     "Product ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account. Currency like MAD or EUR."
+   },
+   "Update Product": {
+    "in": {
+     "Product ID": "Text",
+     "Name": "Text",
+     "Description": "Text",
+     "Price": "Number",
+     "Currency": "Text",
+     "Photos": "Files",
+     "Link": "Text",
+     "Product Code": "Text"
+    },
+    "note": "Needs a WhatsApp Business account. Fill in everything: it replaces the old product."
+   },
+   "Delete Product": {
+    "in": {
+     "Product ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account."
+   },
+   "Send Product": {
+    "in": {
+     "To": "Text",
+     "Product ID": "Text",
+     "Name": "Text",
+     "Description": "Text",
+     "Price": "Number",
+     "Currency": "Text",
+     "Photo": "File"
+    },
+    "out": {
+     "Sent ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account."
+   },
+   "Get Order": {
+    "in": {
+     "Message ID": "Text"
+    },
+    "out": {
+     "Order Total": "Number",
+     "Order Currency": "Text",
+     "Order Items": "List"
+    },
+    "note": "For an order somebody sent you as a message."
+   },
+   "Set Business Profile": {
+    "in": {
+     "Description": "Text",
+     "Address": "Text",
+     "Email": "Text",
+     "Websites": "List"
+    },
+    "note": "Needs a WhatsApp Business account. What you leave empty stays as it is."
+   },
+   "Set Cover Photo": {
+    "in": {
+     "Photo": "File"
+    },
+    "out": {
+     "Cover ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account."
+   },
+   "Remove Cover Photo": {
+    "in": {
+     "Cover ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account."
+   },
+   "Create Label": {
+    "in": {
+     "Name": "Text",
+     "Color": "Number"
+    },
+    "out": {
+     "Label ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account. Color: 0 to 19."
+   },
+   "Delete Label": {
+    "in": {
+     "Label ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account."
+   },
+   "Get Labels": {
+    "out": {
+     "Labels": "List",
+     "Label IDs": "List"
+    },
+    "note": "The ones the plugin has seen: created or changed while it was on."
+   },
+   "Label Chat": {
+    "in": {
+     "Chat": "Text",
+     "Label ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account."
+   },
+   "Unlabel Chat": {
+    "in": {
+     "Chat": "Text",
+     "Label ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account."
+   },
+   "Label Message": {
+    "in": {
+     "Message ID": "Text",
+     "Label ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account."
+   },
+   "Unlabel Message": {
+    "in": {
+     "Message ID": "Text",
+     "Label ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account."
+   },
+   "Add Quick Reply": {
+    "in": {
+     "Shortcut": "Text",
+     "Text": "Text"
+    },
+    "out": {
+     "Quick Reply ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account."
+   },
+   "Delete Quick Reply": {
+    "in": {
+     "Quick Reply ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account."
+   },
+   "Get Agents": {
+    "out": {
+     "Agents": "List",
+     "Agent IDs": "List"
+    },
+    "note": "Needs a WhatsApp Business account with several agents."
+   },
+   "Assign Chat": {
+    "in": {
+     "Chat": "Text",
+     "Agent ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account with several agents."
+   },
+   "Unassign Chat": {
+    "in": {
+     "Chat": "Text"
+    },
+    "note": "Needs a WhatsApp Business account with several agents."
+   },
+   "Get Chat Agent": {
+    "in": {
+     "Chat": "Text"
+    },
+    "out": {
+     "Agent Name": "Text",
+     "Agent ID": "Text"
+    },
+    "note": "Needs a WhatsApp Business account with several agents."
+   },
+   "Get Agent Chats": {
+    "in": {
+     "Agent ID": "Text"
+    },
+    "out": {
+     "Agent Chats": "List"
+    },
+    "note": "Needs a WhatsApp Business account with several agents."
+   }
+  },
+  "Connection": {
+   "Get Connection": {
+    "out": {
+     "Connection State": "Text",
+     "My Number": "Text",
+     "My Name": "Text"
+    },
+    "note": "Linked, Connecting, Disconnected or Not linked."
+   },
+   "Reconnect": {
+    "out": {
+     "Connection State": "Text"
+    }
+   },
+   "Disconnect": {
+    "note": "Until Reconnect, or until the app restarts. The link stays."
+   },
+   "Unlink": {
+    "note": "Removes this link to WhatsApp: you need a new code after it."
+   },
+   "Get Link Code": {
+    "in": {
+     "Number": "Text"
+    },
+    "out": {
+     "Link Code": "Text"
+    },
+    "note": "Only when not linked. Write it in WhatsApp → Linked devices → Link with phone number instead."
+   },
+   "Get Link QR Code": {
+    "out": {
+     "Link QR Text": "Text"
+    },
+    "note": "Only when not linked. Show it with Make QR Code and scan it within 20 seconds with the phone that has WhatsApp."
+   },
+   "Sync Again": {
+    "note": "Asks WhatsApp again for archived, pinned, muted and labelled chats."
+   },
+   "Check Account Limits": {
+    "out": {
+     "Account Limited": "Yes or No",
+     "Limit Ends": "Text",
+     "Limit Reason": "Text"
+    },
+    "note": "Whether WhatsApp stopped you from starting new chats."
+   },
+   "Get New Chat Limit": {
+    "out": {
+     "New Chats Allowed": "Number",
+     "New Chats Used": "Number"
+    }
+   }
+  }
+ },
+ "notes": {
+  "Message Sent": "One you wrote yourself, on your phone or another device. Not what this app sends.",
+  "Message Edited": "{Old Message} is how it was, when the plugin saw it.",
+  "Message Deleted": "{Message} is what it said, when the plugin saw it.",
+  "Poll Vote": "For polls the plugin has seen.",
+  "Channel Post": "For the channels you follow.",
+  "Status Posted": "{Message ID} works with Download Media.",
+  "Typing Started": "Only for people you chose with Watch Person, and while you're shown online (Show Me Online).",
+  "Recording Started": "Only for people you chose with Watch Person, and while you're shown online (Show Me Online).",
+  "Came Online": "Only for people you chose with Watch Person, and while you're shown online (Show Me Online).",
+  "Went Offline": "Only for people you chose with Watch Person, and while you're shown online (Show Me Online).",
+  "Call Received": "To refuse it: Reject Call with {Call ID} and {Chat ID}. The plugin can't answer calls.",
+  "Channel Reaction": "After Watch Channel.",
+  "Channel Views": "After Watch Channel.",
+  "Chat Labelled": "Needs a WhatsApp Business account.",
+  "Chat Unlabelled": "Needs a WhatsApp Business account.",
+  "Chat Assigned": "Needs a WhatsApp Business account with several agents.",
+  "Agent Changed": "Needs a WhatsApp Business account with several agents."
+ },
+ "triggers": {
+  "Message Received": {
+   "Message ID": "Text",
+   "Message Kind": "Text",
+   "Reply To ID": "Text",
+   "Group Name": "Text"
+  },
+  "Message Sent": {
+   "Message ID": "Text",
+   "Message Kind": "Text",
+   "Reply To ID": "Text",
+   "Group Name": "Text"
+  },
+  "Message Edited": {
+   "Message ID": "Text",
+   "Old Message": "Text"
+  },
+  "Message Deleted": {
+   "Message ID": "Text",
+   "Message Kind": "Text"
+  },
+  "Message Delivered": {
+   "Message ID": "Text"
+  },
+  "Message Read": {
+   "Message ID": "Text"
+  },
+  "Reaction Added": {
+   "Message ID": "Text",
+   "Emoji": "Text"
+  },
+  "Reaction Removed": {
+   "Message ID": "Text"
+  },
+  "Poll Vote": {
+   "Message ID": "Text",
+   "Votes": "List",
+   "Poll Results": "List"
+  },
+  "Event Answer": {
+   "Message ID": "Text",
+   "Event Reply": "Text"
+  },
+  "Button Tapped": {
+   "Message ID": "Text",
+   "Button ID": "Text",
+   "Button Text": "Text",
+   "Reply To ID": "Text"
+  },
+  "Status Posted": {
+   "Message ID": "Text",
+   "Message Kind": "Text"
+  },
+  "Typing Started": {},
+  "Recording Started": {},
+  "Came Online": {},
+  "Went Offline": {},
+  "Call Received": {
+   "Call ID": "Text",
+   "Video Call": "Yes or No",
+   "Group Call": "Yes or No"
+  },
+  "Call Ended": {
+   "Call ID": "Text",
+   "Call Result": "Text"
+  },
+  "New Chat": {},
+  "Chat Changed": {
+   "Chat Change": "Text"
+  },
+  "Chat Deleted": {},
+  "Contact Saved": {},
+  "Profile Photo Changed": {},
+  "Contact Blocked": {},
+  "Contact Unblocked": {},
+  "Added to Group": {
+   "Group Name": "Text",
+   "Member Count": "Number"
+  },
+  "Group Changed": {
+   "Group Name": "Text",
+   "Group Change": "Text"
+  },
+  "Group Member Added": {
+   "Group Name": "Text",
+   "Added By": "Text"
+  },
+  "Group Member Left": {
+   "Group Name": "Text",
+   "Removed By": "Text"
+  },
+  "Group Admin Added": {
+   "Group Name": "Text",
+   "Changed By": "Text"
+  },
+  "Group Admin Removed": {
+   "Group Name": "Text",
+   "Changed By": "Text"
+  },
+  "Group Join Request": {
+   "Group Name": "Text",
+   "Request State": "Text"
+  },
+  "Group Tag Changed": {
+   "Group Name": "Text",
+   "Member Tag": "Text"
+  },
+  "Channel Post": {
+   "Message ID": "Text",
+   "Message Kind": "Text",
+   "Post ID": "Text"
+  },
+  "Channel Reaction": {
+   "Post ID": "Text",
+   "Emoji": "Text",
+   "Reaction Count": "Number"
+  },
+  "Channel Views": {
+   "Post ID": "Text",
+   "View Count": "Number"
+  },
+  "Channel Changed": {
+   "Channel Change": "Text"
+  },
+  "Label Changed": {
+   "Label ID": "Text",
+   "Label Name": "Text",
+   "Label Deleted": "Yes or No"
+  },
+  "Chat Labelled": {
+   "Label ID": "Text",
+   "Message ID": "Text"
+  },
+  "Chat Unlabelled": {
+   "Label ID": "Text",
+   "Message ID": "Text"
+  },
+  "Chat Assigned": {
+   "Agent ID": "Text",
+   "Agent Name": "Text"
+  },
+  "Agent Changed": {
+   "Agent ID": "Text",
+   "Agent Name": "Text",
+   "Agent Removed": "Yes or No"
+  },
+  "History Received": {
+   "New Messages": "Number"
+  },
+  "New Chat Limit Changed": {
+   "New Chats Allowed": "Number",
+   "New Chats Used": "Number"
+  },
+  "WhatsApp Setting Changed": {
+   "Setting Name": "Text",
+   "Setting Value": "Text"
+  },
+  "Connection Changed": {
+   "Connection State": "Text"
+  }
+ }
+}

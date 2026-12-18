@@ -1,0 +1,21 @@
+/* Looks like the app's own pages: light text on its dark background, rounded glass. */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 4px 20px 40px; background: transparent; color: #fff; font: 16px/1.4 system-ui, sans-serif; }
+h1 { font-size: 34px; margin: 8px 0 16px; }
+h2 { font-size: 17px; font-weight: 500; color: rgba(255,255,255,.85); margin: 22px 0 8px; }
+.note { font-size: 13px; color: rgba(255,255,255,.62); margin: 8px 0; }
+input, select, button, .row { display: block; width: 100%; margin: 10px 0; padding: 16px 18px; border-radius: 18px; font: inherit; color: #fff;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); }
+input::placeholder { color: rgba(255,255,255,.4); }
+input:focus, select:focus { outline: none; border-color: rgba(140,170,255,.7); }
+button { text-align: left; font-weight: 500; cursor: pointer; }
+button:active { background: rgba(255,255,255,.14); }
+button.danger { color: #ff6b6b; }
+button[disabled] { opacity: .5; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.row small { display: block; color: rgba(255,255,255,.55); font-size: 13px; }
+.row input[type=checkbox] { width: 24px; height: 24px; margin: 0; flex: none; }
+.row select { width: auto; margin: 0; padding: 6px 10px; }
+.code { font-size: 36px; letter-spacing: 2px; margin: 8px 0; user-select: text; }
+img.qr { display: block; width: 260px; margin: 16px auto; border-radius: 20px; background: #fff; padding: 8px; }
+.hidden { display: none; }

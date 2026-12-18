@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css"><script src="/shortcuts.js"></script></head>
+<body>
+<h1>WhatsApp (Baileys)</h1>
+<p class="note">Unofficial: WhatsApp doesn't allow it and can block your number, above all for many messages or ones people didn't ask for. Use it for a few replies, or with a second number.</p>
+
+<!-- Not linked yet -->
+<section id="setup" class="hidden">
+  <h2>1. Your WhatsApp number</h2>
+  <input id="number" type="tel" placeholder="e.g. 0612345678 or +212612345678">
+  <button id="getCode">🔗 Get the Code</button>
+  <button id="getQr">▦ Use a QR Code Instead</button>
+  <p class="note" id="wait"></p>
+  <div id="codeBox" class="hidden">
+    <h2>2. Write this code in WhatsApp</h2>
+    <div class="code" id="code"></div>
+    <button id="copy">Copy the Code</button>
+    <button id="open">Open WhatsApp</button>
+    <p class="note">In WhatsApp: Settings → Linked devices → Link a device → Link with phone number instead, and write this code. It works for about a minute or two.</p>
+  </div>
+  <div id="qrBox" class="hidden">
+    <img class="qr" id="qr" alt="QR code">
+    <p class="note">On the phone that has WhatsApp: Settings → Linked devices → Link a device, then scan this.</p>
+  </div>
+</section>
+
+<!-- Linked -->
+<section id="linked" class="hidden">
+  <label class="row"><span>Stays on<small id="state"></small></span><input type="checkbox" id="on"></label>
+  <button id="reconnect" class="hidden">↻ Reconnect</button>
+
+  <h2>Shown in Linked devices as</h2>
+  <label class="row"><span>Computer</span><select data-k="computer"><option>Mac</option><option>Windows</option><option>Linux</option></select></label>
+  <label class="row" id="browserRow"><span>Browser</span><select data-k="browser"><option>Chrome</option><option>Firefox</option><option>Edge</option><option>Safari</option></select></label>
+  <label class="row"><span>Get the whole message history<small>Slower, and shown as a desktop app</small></span><input type="checkbox" data-k="history"></label>
+  <p class="note">These count from the next time you link.</p>
+
+  <h2>Ignore</h2>
+  <label class="row"><span>Groups</span><input type="checkbox" data-ignore="Groups"></label>
+  <label class="row"><span>Channels</span><input type="checkbox" data-ignore="Channels"></label>
+  <label class="row"><span>Statuses</span><input type="checkbox" data-ignore="Statuses"></label>
+  <p class="note">Nothing starts from what you ignore, and it saves battery.</p>
+  <label class="row"><span>Show me online<small>WhatsApp on your phone then shows no notifications</small></span><input type="checkbox" data-k="online"></label>
+  <label class="row"><span>Read shared group history<small>Old messages others send you when you join a group</small></span><input type="checkbox" data-k="groupHistory"></label>
+  <label class="row"><span>Print problems<small>Under What it printed, on the plugin's page</small></span><input type="checkbox" data-k="log"></label>
+
+  <h2>Times</h2>
+  <label class="row"><span>Give up connecting after</span><select data-k="connect" data-n="20"><option>10</option><option>20</option><option>30</option><option>60</option><option>120</option></select></label>
+  <label class="row"><span>Give up on an answer after</span><select data-k="answer" data-n="60"><option>20</option><option>60</option><option>120</option><option>300</option></select></label>
+  <label class="row"><span>Check the connection every</span><select data-k="alive" data-n="30"><option>10</option><option>20</option><option>30</option><option>45</option><option>60</option></select></label>
+  <label class="row"><span>Ask again for unreadable messages</span><select data-k="retries" data-n="5"><option>0</option><option>1</option><option>3</option><option>5</option><option>10</option></select></label>
+  <p class="note">Seconds, and times for the last one. When you go back, the plugin connects again with these.</p>
+
+  <button id="unlink" class="danger">✕ Unlink</button>
+  <p class="note">Then use Add Action → WhatsApp, and the WhatsApp triggers of an automation. To answer somebody: Send Message to {Chat ID}. At most 10 messages a minute, and 10 to the same chat in 10 minutes.</p>
+  <p class="note">The last 1000 messages are kept in this app, so shortcuts can answer, forward or download them. Unlink deletes them.</p>
+  <p class="note">If you already have a Message automation that answers WhatsApp, turn one of the two off, or people get two answers.</p>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const show = (id, yes) => $(id).classList.toggle('hidden', !yes);
+let busy = false, qrOn = false, hadCode = false;
+// Baileys keeps the link in data/auth, also while the plugin is off.
+const isLinked = () => { try { return !!JSON.parse(shortcuts.read('auth/creds.json') || '{}').account; } catch { return false; } };
+let linked = isLinked(), unlinking = false;
+
+function ask(o, then) {
+  if (busy) return;
+  busy = true; refresh();
+  shortcuts.ask(o).then(then, e => shortcuts.toast(e.message)).finally(() => { busy = false; refresh(); });
+}
+$('getCode').onclick = () => {
+  const number = shortcuts.phone($('number').value);
+  if (!number) return shortcuts.toast('Check the number, with its country code, e.g. +212612345678');
+  show('qrBox', qrOn = false); show('codeBox', false);
+  ask({ op: 'link', number }, code => { $('code').textContent = code.match(/.{1,4}/g).join('-'); hadCode = true; show('codeBox', true); });
+};
+$('getQr').onclick = () => { show('codeBox', false); ask({ op: 'qr' }, qr => { $('qr').src = shortcuts.qr(qr); show('qrBox', qrOn = true); }); };
+$('copy').onclick = () => shortcuts.copy($('code').textContent.replace(/-/g, ''));
+$('open').onclick = () => { if (!shortcuts.openApp('com.whatsapp', 'com.whatsapp.w4b')) shortcuts.toast("WhatsApp isn't on this phone"); };
+$('reconnect').onclick = () => ask({ op: 'reconnect' }, () => {});
+// Twice, so it isn't by mistake.
+$('unlink').onclick = () => {
+  if (!unlinking) { unlinking = true; $('unlink').textContent = "Tap again to unlink. Your chats stay"; return setTimeout(() => { unlinking = false; $('unlink').textContent = '✕ Unlink'; }, 4000); }
+  ask({ op: 'unlink' }, () => { linked = false; refresh(); });
+};
+$('on').onchange = e => shortcuts.turnOn(e.target.checked);
+// WhatsApp changes the QR code about every 20 seconds.
+setInterval(() => { if (qrOn && !busy) shortcuts.ask({ op: 'qr' }, 30).then(qr => { if (qrOn) $('qr').src = shortcuts.qr(qr); }, () => show('qrBox', qrOn = false)); }, 5000);
+
+// Settings: data/settings.json, which index.js reads each time it connects.
+function save(k, v) { shortcuts.saveSettings({ ...shortcuts.settings(), [k]: v }); }
+const set = shortcuts.settings();
+document.querySelectorAll('[data-k]').forEach(e => {
+  const k = e.dataset.k, number = 'n' in e.dataset;
+  if (e.type === 'checkbox') { e.checked = set[k] === true; e.onchange = () => { save(k, e.checked); refresh(); }; }
+  else { e.value = String(set[k] ?? (number ? e.dataset.n : e.options[0].value)); e.onchange = () => save(k, number ? Number(e.value) : e.value); }
+});
+document.querySelectorAll('[data-ignore]').forEach(e => {
+  e.checked = (set.ignore || []).includes(e.dataset.ignore);
+  e.onchange = () => { const l = (shortcuts.settings().ignore || []).filter(x => x !== e.dataset.ignore); save('ignore', e.checked ? [...l, e.dataset.ignore] : l); };
+});
+
+function refresh() {
+  const on = shortcuts.isOn(), status = shortcuts.status();
+  if (status === 'Linked' && !linked) { linked = true; show('codeBox', false); show('qrBox', qrOn = false); shortcuts.toast('WhatsApp is linked. Its actions and triggers are ready'); }
+  if (on && status === 'Not linked' && linked && !busy) linked = isLinked();
+  show('setup', !linked); show('linked', linked);
+  $('getCode').textContent = busy ? 'Please wait…' : hadCode ? '🔗 Get a New Code' : '🔗 Get the Code';
+  $('wait').textContent = busy ? (status || 'Starting') + (status === 'Installing its packages' ? '. Only the first time: it can take a few minutes. Keep this page open.' : '') : status.startsWith('!') ? status.slice(1) : '';
+  $('on').checked = on;
+  $('state').textContent = on ? (status.replace(/^!/, '') || 'Starting') : 'Linked, but turned off';
+  show('reconnect', on && status === 'Disconnected');
+  show('browserRow', !$('linked').querySelector('[data-k=history]').checked);
+}
+refresh();
+setInterval(refresh, 1000);
+</script>
+</body></html>
