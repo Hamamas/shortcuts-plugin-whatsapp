@@ -373,7 +373,7 @@ module.exports = async app => {
     if (!m) throw new Error('That message has no photo, video, recording or file');
     const type = (m.mimetype || '').split(';')[0].trim();
     const end = Object.keys(Types).find(k => Types[k].split(';')[0] === type) || 'bin';
-    const clean = path.basename(m.fileName || '').replace(/[^\p{L}\p{N}._ -]/gu, '_').replace(/^\.+/, '').slice(-80);
+    const clean = path.basename(m.fileName || '').replace(/[\u0000-\u001f\u007f\/\\:*?"<>|]/g, '_').replace(/^\.+/, '').slice(-80);
     const name = clean || `whatsapp_${r.time}.${end}`;
     const to = newFile(name);
     await require('stream/promises').pipeline(await downloadMediaMessage(whole(r), 'stream', {}, { logger: quiet, reuploadRequest: s.updateMediaMessage }), fs.createWriteStream(to));
